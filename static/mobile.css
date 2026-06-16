@@ -1,0 +1,356 @@
+/* ========================================
+   Pushistiks Team — Mobile SIMPLE
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #FFF5F5;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* ========== КОНТЕЙНЕР ========== */
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    background: #FFF5F5;
+}
+
+/* ========== ШАПКА ========== */
+.chat-header {
+    background: #FF69B4;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.chat-title h2 {
+    color: white;
+    font-size: 16px;
+}
+
+.call-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ========== СООБЩЕНИЯ ========== */
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.message.own {
+    align-self: flex-end;
+    background: #FF69B4;
+    color: white;
+}
+
+.message.other {
+    align-self: flex-start;
+    background: white;
+    color: #333;
+    border: 1px solid #FFB6C1;
+}
+
+.message-name {
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.message-time {
+    font-size: 9px;
+    opacity: 0.6;
+}
+
+.system {
+    align-self: center;
+    font-size: 11px;
+    color: #999;
+    background: rgba(255,182,193,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 30px;
+    color: #D2691E;
+}
+
+.welcome-icon {
+    font-size: 40px;
+}
+
+/* ========== ПАНЕЛЬ ВВОДА - ВСЕГДА ВИДНА ========== */
+.input-area {
+    background: white;
+    padding: 10px;
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid #FFB6C1;
+    flex-shrink: 0;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 2px solid #FFB6C1;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+    background: #f8f8f8;
+}
+
+.input-area input:focus {
+    border-color: #FF69B4;
+}
+
+.input-area button {
+    background: #FF69B4;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ========== САЙДБАР ========== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100%;
+    background: white;
+    z-index: 100;
+    transition: left 0.3s;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar-header {
+    background: #FF69B4;
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+.sidebar-header h1 {
+    font-size: 18px;
+}
+
+.user-info {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: #FF69B4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.user-name {
+    font-weight: bold;
+    color: #D2691E;
+}
+
+.nav-btn {
+    padding: 12px 16px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-btn.active {
+    background: #FFB6C1;
+    color: #333;
+}
+
+.users-panel {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.users-header {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.users-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user-item {
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.user-item:active {
+    background: #FFB6C1;
+}
+
+.user-avatar-sm {
+    width: 30px;
+    height: 30px;
+    background: #FF69B4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* ========== ОВЕРЛЕЙ ========== */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    z-index: 50;
+}
+
+.overlay.show {
+    display: block;
+}
+
+/* ========== КНОПКА МЕНЮ ========== */
+.menu-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+    border: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255,105,180,0.4);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========== МОДАЛЬНЫЕ ОКНА ========== */
+.call-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 200;
+}
+
+.incoming-call {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+}
+
+.incoming-call-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    max-width: 300px;
+    width: 90%;
+}
+
+.incoming-call-avatar {
+    font-size: 50px;
+}
+
+.incoming-call-btn {
+    border: none;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.incoming-call-btn.accept {
+    background: #2ecc71;
+    color: white;
+}
+
+.incoming-call-btn.reject {
+    background: #e74c3c;
+    color: white;
+}
